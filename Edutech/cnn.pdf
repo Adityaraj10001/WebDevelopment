@@ -1,0 +1,16 @@
+COMPUTER NETWORKS SYLLABUS
+
+UNIT I: Introduction to Computer Networks
+Overview of Data Communication – Network Models – OSI Reference Model – TCP/IP Protocol Suite.
+
+UNIT II: Data Link Layer
+Error Detection and Correction – Flow Control and Error Control Protocols – Multiple Access Protocols.
+
+UNIT III: Network Layer
+Logical Addressing – Routing Algorithms – Congestion Control – Quality of Service.
+
+UNIT IV: Transport Layer
+Transmission Control Protocol (TCP) – User Datagram Protocol (UDP) – Congestion Control.
+
+UNIT V: Application Layer
+Domain Name System (DNS) – File Transfer Protocol (FTP) – Email – HTTP – Security.

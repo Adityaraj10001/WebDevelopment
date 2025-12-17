@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <style>
+    /* Base Styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f4f7f8; color: #333; }
+
+    /* Layout */
+    .wrapper { display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #0078d7;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .sidebar h2 { text-align: center; margin-bottom: 30px; }
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: block;
+      transition: background 0.3s;
+    }
+    .sidebar a:hover { background: #005fa3; }
+
+    /* Main content */
+    .main { flex: 1; padding: 30px; }
+
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    header h1 { font-size: 1.8em; color: #0078d7; }
+    header .logout {
+      background: #e74c3c; color: white; padding: 8px 15px; border-radius: 8px; text-decoration: none;
+      transition: background 0.3s;
+    }
+    header .logout:hover { background: #c0392b; }
+
+    /* Cards */
+    .cards { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+    .card {
+      flex: 1 1 200px;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .card h2 { font-size: 2em; margin-bottom: 10px; color: #0078d7; }
+    .card p { font-size: 1em; color: #555; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .wrapper { flex-direction: column; }
+      .sidebar { width: 100%; flex-direction: row; overflow-x: auto; }
+      .sidebar a { flex: 1; margin: 0 5px; text-align: center; }
+      .cards { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>Admin Panel</h2>
+      <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('admin_users') }}">Users</a>
+      <a href="{{ url_for('admin_courses') }}">Courses</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+      <header>
+        <h1>Welcome, {{ session.username }}</h1>
+        <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+      </header>
+
+      <div class="cards">
+        <div class="card">
+          <h2>{{ total_users }}</h2>
+          <p>Total Users</p>
+        </div>
+        <div class="card">
+          <h2>{{ total_schedules }}</h2>
+          <p>Total Schedules</p>
+        </div>
+      </div>
+
+      <footer style="text-align:center; color:#888; margin-top:50px;">
+        &copy; 2025 EduTech. All rights reserved.
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

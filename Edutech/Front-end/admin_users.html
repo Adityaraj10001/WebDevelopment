@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Admin - Users</title>
+  <style>
+    /* Base Styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f4f7f8; color: #333; min-height: 100vh; padding: 20px; }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #0078d7;
+    }
+
+    /* Back Link */
+    a.back {
+      display: inline-block;
+      margin-bottom: 20px;
+      text-decoration: none;
+      color: white;
+      background: #0078d7;
+      padding: 8px 20px;
+      border-radius: 8px;
+      transition: background 0.3s, transform 0.2s;
+    }
+    a.back:hover { background: #005fa3; transform: scale(1.05); }
+
+    /* Table Styles */
+    .table-container {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    th, td {
+      padding: 12px 20px;
+      text-align: left;
+    }
+    th {
+      background: #0078d7;
+      color: white;
+      text-transform: uppercase;
+    }
+    tr:nth-child(even) { background: #f9f9f9; }
+    tr:hover { background: #e0f0ff; transition: background 0.3s; }
+
+    /* Search box */
+    .search-container {
+      margin-bottom: 15px;
+      text-align: right;
+    }
+    input#search {
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 250px;
+      transition: box-shadow 0.2s;
+    }
+    input#search:focus { box-shadow: 0 0 5px #0078d7; outline: none; }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      table th, table td { padding: 10px; }
+      input#search { width: 100%; margin-bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>All Users</h1>
+  <div class="search-container">
+    <input type="text" id="search" placeholder="Search users...">
+  </div>
+  <a href="{{ url_for('admin_dashboard') }}" class="back">Back</a>
+  <div class="table-container">
+    <table id="usersTable">
+      <thead>
+        <tr><th>Username</th><th>Email</th><th>Role</th></tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ u.username }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.role }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // Simple client-side search/filter
+    const searchInput = document.getElementById("search");
+    const table = document.getElementById("usersTable").getElementsByTagName("tbody")[0];
+
+    searchInput.addEventListener("keyup", function() {
+      const filter = searchInput.value.toLowerCase();
+      const rows = table.getElementsByTagName("tr");
+
+      for (let i = 0; i < rows.length; i++) {
+        const username = rows[i].cells[0].textContent.toLowerCase();
+        const email = rows[i].cells[1].textContent.toLowerCase();
+        const role = rows[i].cells[2].textContent.toLowerCase();
+
+        if (username.includes(filter) || email.includes(filter) || role.includes(filter)) {
+          rows[i].style.display = "";
+        } else {
+          rows[i].style.display = "none";
+        }
+      }
+    });
+  </script>
+</body>
+</html>

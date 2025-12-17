@@ -1,0 +1,99 @@
+/* login.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: url('https://images.unsplash.com/photo-1510936111840-65e151ad71bb?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 500px; /* Increased width */
+  padding: 20px;
+}
+
+.login-box {
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  padding: 60px 40px; /* Increased padding */
+  border-radius: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #eae4e4;
+  font-size: 28px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-box input:focus {
+  border-color: #2575fc;
+  box-shadow: 0 0 8px rgba(37, 117, 252, 0.3);
+  outline: none;
+}
+
+.login-btn {
+  display: inline-block;
+  width: 25%; /* Decreased button width */
+  background: #2575fc;
+  color: #fff;
+  text-align: center;
+  padding: 10px 0; /* Slightly smaller padding */
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  align-self: center;
+  transition: background 0.3s ease;
+  margin: 0 auto;
+}
+.btn-container {
+  text-align: center;
+}
+
+.login-btn:hover {
+  background: #1e63d8;
+}
+
+.options {
+  margin-top: 25px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.options a {
+  color: #e8eded;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.options a:hover {
+  color: #101111;
+}
+
+

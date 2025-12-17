@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Edutech - Learn Smarter</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+  body { background-color: #f9f9f9; color: #333; }
+
+  .container { max-width: 1300px; margin: 0 auto; padding: 40px 20px; }
+
+  /* Hero Section */
+  .hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 60px; }
+  .hero-text { flex: 1 1 500px; }
+  .hero-text h1 { font-size: 50px; color: #0077b6; margin-bottom: 20px; }
+  .hero-text p { font-size: 18px; margin-bottom: 30px; }
+  .btn-group { display: flex; gap: 20px; flex-wrap: wrap; }
+  .btn { padding: 15px 35px; border: none; border-radius: 10px; font-size: 18px; font-weight: 700; cursor: pointer; text-decoration: none; color: #fff; transition: all 0.3s ease; }
+  .btn-login { background-color: #0077b6; }
+  .btn-login:hover { background-color: #005f87; }
+  .btn-register { background-color: #ff6f61; }
+  .btn-register:hover { background-color: #e65b50; }
+  .hero-img { flex: 1 1 400px; max-width: 400px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+
+  /* Cards Grid */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+  .card { background: #fff; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+  .card:hover { transform: translateY(-10px); box-shadow: 0 20px 30px rgba(0,0,0,0.2); }
+  .card img { width: 100%; height: 200px; object-fit: cover; }
+  .card-content { padding: 25px; }
+  .card-content h3 { font-size: 26px; margin-bottom: 15px; color: #0077b6; }
+  .card-content p { font-size: 16px; color: #444; line-height: 1.6; }
+
+  /* Footer */
+  footer { text-align: center; padding: 20px; font-size: 14px; color: #555; margin-top: 60px; }
+
+  @media (max-width: 768px) {
+    .hero { flex-direction: column; text-align: center; }
+    .hero-text, .hero-img { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-text">
+      <h1>📘 Edutech</h1>
+      <p>Empowering smarter learning through technology. Organize your syllabus, track your progress, and achieve your academic goals efficiently.</p>
+      <div class="btn-group">
+        <a href="{{ url_for('login') }}" class="btn btn-login">Login</a>
+        <a href="{{ url_for('register') }}" class="btn btn-register">Register</a>
+      </div>
+    </div>
+    <img src="https://www.psychologs.com/wp-content/uploads/2023/09/WEBSITE-1-1.jpg" alt="Learning Illustration" class="hero-img">
+  </div>
+
+  <!-- Feature Cards -->
+  <div class="cards">
+    <div class="card">
+      <img src="https://img.freepik.com/premium-vector/planning-schedule-time-management_108855-3675.jpg" alt="Syllabus Planning">
+      <div class="card-content">
+        <h3>Plan Your Syllabus</h3>
+        <p>Input your subjects manually or upload PDFs. Edutech generates a smart study plan based on your weekly hours and target completion date.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYdIqSzpHv9J5ZAPQEa2RzGch5ylOUgqDgtg&s" alt="Track Progress">
+      <div class="card-content">
+        <h3>Track Your Progress</h3>
+        <p>Monitor daily goals, completed units, and overall progress in a visually appealing dashboard. Stay motivated and ahead of schedule.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://www.successconsciousness.com/blog/wp-content/uploads/success-reward.jpg" alt="Achieve Goals">
+      <div class="card-content">
+        <h3>Achieve Your Goals</h3>
+        <p>Whether preparing for exams or learning new skills, Edutech ensures your plan is realistic and achievable. Learn smarter, not harder.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2025 Edutech | Designed to Simplify Learning</footer>
+</body>
+</html>

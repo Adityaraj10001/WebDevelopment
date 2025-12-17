@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Admin - Courses</title>
+  <style>
+    /* Base Styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f4f7f8; color: #333; min-height: 100vh; padding: 20px; }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #0078d7;
+    }
+
+    /* Back Link */
+    a.back {
+      display: inline-block;
+      margin-bottom: 20px;
+      text-decoration: none;
+      color: white;
+      background: #0078d7;
+      padding: 8px 20px;
+      border-radius: 8px;
+      transition: background 0.3s, transform 0.2s;
+    }
+    a.back:hover { background: #005fa3; transform: scale(1.05); }
+
+    /* Search box */
+    .search-container {
+      margin-bottom: 15px;
+      text-align: right;
+    }
+    input#search {
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 250px;
+      transition: box-shadow 0.2s;
+    }
+    input#search:focus { box-shadow: 0 0 5px #0078d7; outline: none; }
+
+    /* Cards */
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      width: 300px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .card h3 {
+      color: #0078d7;
+      margin-bottom: 10px;
+    }
+    .card p { color: #555; margin-bottom: 5px; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .cards { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <h1>All Schedules (Courses)</h1>
+  <div class="search-container">
+    <input type="text" id="search" placeholder="Search by username...">
+  </div>
+  <a href="{{ url_for('admin_dashboard') }}" class="back">Back</a>
+
+  <div class="cards" id="cardsContainer">
+    {% for s in schedules %}
+    <div class="card">
+      <h3>{{ s.username }}</h3>
+      <p><strong>Deadline:</strong> {{ s.deadline }}</p>
+      <p><strong>Method:</strong> {{ s.method }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <script>
+    // Search/filter functionality
+    const searchInput = document.getElementById("search");
+    const cardsContainer = document.getElementById("cardsContainer");
+    const cards = cardsContainer.getElementsByClassName("card");
+
+    searchInput.addEventListener("keyup", function() {
+      const filter = searchInput.value.toLowerCase();
+      for (let i = 0; i < cards.length; i++) {
+        const username = cards[i].querySelector("h3").textContent.toLowerCase();
+        if (username.includes(filter)) {
+          cards[i].style.display = "";
+        } else {
+          cards[i].style.display = "none";
+        }
+      }
+    });
+  </script>
+</body>
+</html>

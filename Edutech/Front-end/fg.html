@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Forgot Password</title>
+  <link rel="stylesheet" href="login.css">
+  <style>
+    .hidden {
+      display: none;
+    }
+    .btn-container {
+      margin-top: 15px;
+    }
+    .login-btn, .otp-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .login-btn:hover, .otp-btn:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <form class="login-box" onsubmit="return false;">
+      <h2>Forgot Password ?</h2>
+      
+      <!-- Email input -->
+      <input type="email" id="email" placeholder="E-mail" required />
+
+      <!-- OTP input (hidden initially) -->
+      <input type="text" id="otp" placeholder="Enter OTP" class="hidden" />
+
+      <div class="btn-container">
+        <!-- Get OTP button (visible initially) -->
+        <button type="button" id="getOtpBtn" class="otp-btn">Get OTP</button>
+        
+        <!-- Login button (hidden initially) -->
+        <a href="home.html" id="loginBtn" class="login-btn hidden">Login</a>
+      </div>
+
+      <div class="options">
+        <a href="signup.html">Sign Up</a>
+        <a href="fg.html">Forgot Password?</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const getOtpBtn = document.getElementById("getOtpBtn");
+    const loginBtn = document.getElementById("loginBtn");
+    const otpInput = document.getElementById("otp");
+
+    // Initially, only Get OTP should be visible
+    getOtpBtn.style.display = "inline-block";
+    loginBtn.style.display = "none";
+
+    getOtpBtn.addEventListener("click", function() {
+      otpInput.classList.remove("hidden");   // Show OTP field
+      getOtpBtn.style.display = "none";      // Hide Get OTP button
+      loginBtn.style.display = "inline-block"; // Show Login button
+      otpInput.setAttribute("required", "true"); // Make OTP required
+    });
+  </script>
+</body>
+</html>

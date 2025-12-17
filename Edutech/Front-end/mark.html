@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mark Your Progress</title>
+<style>
+    body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(to right, #4facfe, #00f2fe); color: #fff; padding: 20px; margin: 0; }
+    .navbar { background: rgba(0,0,0,0.7); padding:10px 0; display:flex; justify-content:space-between; position: fixed; top:0; width:100%; z-index:1000; }
+    .navbar ul { list-style:none; display:flex; margin:0; padding:0; }
+    .navbar li { margin:0 15px; }
+    .navbar a { text-decoration:none; color:#fff; font-size:16px; }
+    .container { max-width:900px; margin:80px auto 0; background: rgba(0,0,0,0.6); padding:30px; border-radius:12px; }
+    h2 { text-align:center; font-size:xx-large; font-style:italic; margin-bottom:20px; }
+    table { width:100%; border-collapse: collapse; margin-top:20px; color:#000; background:#fff; }
+    th, td { border:1px solid #ccc; padding:10px; text-align:left; }
+    th { background-color:#4facfe; color:#fff; }
+    tr:nth-child(even) { background-color:#f9f9f9; }
+    button { padding:10px 20px; background:#50e3c2; border:none; border-radius:6px; cursor:pointer; color:#000; font-weight:bold; margin-top:20px; }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">📘 Edutech</div>
+  <ul>
+    <li><a href="{{ url_for('home') }}">🏠 Home</a></li>
+    <li><a href="{{ url_for('syllabus') }}">📚 Syllabus</a></li>
+    <li><a href="{{ url_for('mark') }}">✍️ Marking</a></li>
+    <li><a href="{{ url_for('progress') }}">📈 Progression</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+<h2>Mark Your Progress</h2>
+
+<form id="markForm">
+<table id="markTable">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Units</th>
+            <th>Completed</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for entry in schedule %}
+        <tr>
+            <td>{{ entry.date }}</td>
+            <td>
+                <ul>
+                    {% for unit in entry.units %}
+                    <li>{{ unit.unit }}</li>
+                    {% endfor %}
+                </ul>
+            </td>
+            <td><input type="checkbox" name="completed" value="{{ loop.index0 }}" {% if entry.completed %}checked{% endif %}></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<button type="button" onclick="submitMarks()">Save Progress</button>
+</form>
+</div>
+
+<script>
+function submitMarks() {
+    const checkedIndexes = [];
+    document.querySelectorAll("input[name='completed']").forEach((chk, index) => {
+        if(chk.checked) checkedIndexes.push(index);
+    });
+
+    fetch("/save_marks", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({completed_indexes: checkedIndexes})
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success){
+            alert("✅ Progress saved successfully!");
+        } else {
+            alert("❌ " + data.error);
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("❌ Error saving progress.");
+    });
+}
+</script>
+
+</body>
+</html>

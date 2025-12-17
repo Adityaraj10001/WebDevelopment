@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Syllabus Entry</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(to right, #4facfe, #00f2fe); color: #fff; padding: 20px; margin: 0; }
+    /* ---------- NAVBAR ---------- */
+    .navbar {
+      background: rgba(0, 0, 0, 0.55);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #00e5ff;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo i {
+      margin-right: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      transition: color 0.3s, transform 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #00e5ff;
+      transform: translateY(-2px);
+    }
+    .container { max-width:800px; margin:80px auto 0; background: rgba(0,0,0,0.6); padding:30px; border-radius:12px; }
+    h2 { text-align:center; font-size:xx-large; font-style:italic; }
+    label { display:block; margin:15px 0 5px; }
+    input[type="text"], input[type="number"], input[type="date"], input[type="file"] { width:100%; padding:10px; border:none; border-radius:6px; margin-bottom:10px; }
+    .subject-list { list-style:none; padding:0; }
+    .subject-item { background:#333; padding:10px; border-radius:6px; margin-bottom:8px; display:flex; flex-direction:column; gap:10px; }
+    button { padding:10px 20px; background:#50e3c2; border:none; border-radius:6px; cursor:pointer; color:#000; font-weight:bold; }
+    .add-subject-group { display:flex; gap:10px; align-items:center; }
+    .add-subject-group input { flex-grow:1; }
+    #pdfUpload { display:none; margin-top:10px; }
+
+    /* Schedule table styling */
+    #scheduleContainer { display:none; margin-top:30px; background:#fff; color:#000; padding:20px; border-radius:12px; }
+    #scheduleContainer table { width:100%; border-collapse: collapse; margin-top: 20px; }
+    #scheduleContainer th, #scheduleContainer td { border:1px solid #ccc; padding:10px; text-align:left; }
+    #scheduleContainer th { background-color:#4facfe; color:#fff; }
+    #scheduleContainer tr:nth-child(even) { background-color:#f9f9f9; }
+    .back-btn a { text-decoration:none; padding:10px 20px; background:#4facfe; color:#fff; border-radius:6px; display:inline-block; margin-top:20px; }
+  </style>
+</head>
+<body>
+
+ <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo"><i class="fas fa-book-reader"></i> Edutech</div>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('syllabus') }}">Syllabus</a>
+      <a href="{{ url_for('mark') }}">Mark</a>
+      <a href="{{ url_for('progress') }}">Progression</a>
+      <a href="{{ url_for('logout') }}" class="btn-login">Logout</a>
+    </div>
+  </nav>
+
+
+<div class="container">
+  <h2>Enter Your Syllabus</h2>
+
+  <label>Choose Syllabus Entry Method:</label>
+  <label><input type="radio" name="entryType" value="upload" onclick="toggleEntry('upload')"> Upload PDF</label>
+  <label><input type="radio" name="entryType" value="manual" onclick="toggleEntry('manual')"> Manual Entry</label>
+
+  <input type="file" id="pdfUpload" name="pdfUpload" accept="application/pdf">
+
+  <div id="manualEntry" style="display: none;">
+    <label>Add Subject:</label>
+    <div class="add-subject-group">
+      <input type="text" id="subjectName" placeholder="Enter Subject Name">
+      <button type="button" onclick="addSubject()">+</button>
+    </div>
+    <ul id="subjectList" class="subject-list"></ul>
+  </div>
+
+  <label for="deadline">Select Completion Date:</label>
+  <input type="date" id="deadline">
+
+  <button type="button" onclick="submitSyllabus()">Submit</button>
+</div>
+
+<!-- Schedule Table -->
+<div id="scheduleContainer">
+  <h2>📅 Your Study Schedule</h2>
+  <table id="scheduleTable">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Units</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <div class="back-btn">
+    <a href="#" onclick="document.getElementById('scheduleContainer').style.display='none'; return false;">⬅ Back to Syllabus</a>
+  </div>
+</div>
+
+<script>
+function toggleEntry(type) {
+  document.getElementById('manualEntry').style.display = type === 'manual' ? 'block' : 'none';
+  document.getElementById('pdfUpload').style.display = type === 'upload' ? 'block' : 'none';
+}
+
+function addSubject() {
+  const subjectNameInput = document.getElementById('subjectName');
+  const subjectList = document.getElementById('subjectList');
+  const subjectName = subjectNameInput.value.trim();
+  if (!subjectName) return;
+
+  const li = document.createElement('li');
+  li.className = 'subject-item';
+  li.innerHTML = `
+    <div><strong>${subjectName}</strong></div>
+    <div>
+      <label>Units:</label>
+      <input type="number" min="1" placeholder="Enter number of units">
+    </div>
+  `;
+  subjectList.appendChild(li);
+  subjectNameInput.value = '';
+}
+
+function submitSyllabus() {
+    const entryType = document.querySelector('input[name="entryType"]:checked')?.value;
+    const deadline = document.getElementById('deadline').value;
+
+    if (!entryType || !deadline) {
+        alert("Please select entry type and deadline.");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("entryType", entryType);
+    formData.append("deadline", deadline);
+
+    if(entryType === "upload") {
+        const pdf = document.getElementById("pdfUpload").files[0];
+        if(!pdf){
+            alert("Please upload a PDF.");
+            return;
+        }
+        formData.append("pdfUpload", pdf);
+    }
+
+    if(entryType === "manual") {
+        const subjects = [];
+        document.querySelectorAll(".subject-item").forEach(item => {
+            const name = item.querySelector("strong").innerText;
+            const units = item.querySelector("input[type='number']").value;
+            if(name && units) subjects.push({name, units});
+        });
+        formData.append("subjects", JSON.stringify(subjects));
+    }
+
+    fetch("/submit_syllabus", {
+    method: "POST",
+    body: formData
+})
+.then(res => res.json())
+.then(data => {
+    if(data.error){
+        alert("❌ " + data.error);
+        return;
+    }
+
+    const scheduleContainer = document.getElementById('scheduleContainer');
+    const tbody = document.querySelector('#scheduleTable tbody');
+    tbody.innerHTML = '';
+
+    data.schedule.forEach(entry => {
+        const tr = document.createElement('tr');
+        const tdDate = document.createElement('td');
+        tdDate.textContent = entry.date;
+        tr.appendChild(tdDate);
+
+        const tdUnits = document.createElement('td');
+        const ul = document.createElement('ul');
+        entry.units.forEach(unit => {
+            const li = document.createElement('li');
+            li.textContent = unit.unit;
+            ul.appendChild(li);
+        });
+        tdUnits.appendChild(ul);
+        tr.appendChild(tdUnits);
+
+        tbody.appendChild(tr);
+    });
+
+    scheduleContainer.style.display = 'block';
+    window.scrollTo({ top: scheduleContainer.offsetTop, behavior: 'smooth' });
+})
+.catch(err => {
+    console.error(err);
+    alert("❌ Error submitting syllabus.");
+});
+
+}
+</script>
+</body>
+</html>
